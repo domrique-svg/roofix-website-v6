@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roofix — One Contractor. Every Market. Every Roof.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://db.onlinewebfonts.com/c/6e47ef470dd19698c911332a9b4d1cf4?family=Neue+Haas+Grotesk+Text+Pro" rel="stylesheet"/>
+<link href="https://db.onlinewebfonts.com/c/dec0d9b4e22ca588dc20e1e2e09a59b5?family=Neue+Haas+Grotesk+Display+Pro+55+Roman" rel="stylesheet"/>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark-green:    #1f2a1d;
+    --mid-green:     #2d3a2a;
+    --hover-green:   #2a3827;
+    --body-green:    #4b5b47;
+    --heading:       #336443;
+    --heading-acc:   #85AB8B;
+    --bl-text:       #3d5638;
+    --bl-btn:        #3d5638;
+    --bl-btn-hover:  #2d4228;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Neue Haas Grotesk Display Pro 55 Roman', 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── ROOT SECTION ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  @media (min-width: 640px) {
+    .hero { height: 100vh; min-height: unset; }
+  }
+
+  /* ── VIDEO / CANVAS BG ── */
+  .bg-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bg-wrap video,
+  .bg-wrap canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px;
+  }
+  @media (min-width: 640px)  { nav { padding: 24px 24px; } }
+  @media (min-width: 768px)  { nav { padding: 24px 40px; } }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mid-green);
+    text-decoration: none;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--mid-green);
+  }
+  @media (min-width: 640px) { .logo-text { font-size: 20px; } }
+  @media (min-width: 768px) { .logo-text { font-size: 22px; } }
+  .logo sup { font-size: 10px; font-weight: 500; }
+
+  /* Desktop pill nav */
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.70);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 9999px;
+    padding: 4px 4px 4px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.60);
+  }
+  @media (min-width: 1024px) { .desktop-nav { display: flex; } }
+
+  .desktop-nav a {
+    font-size: 14px;
+    padding: 8px 12px;
+    text-decoration: none;
+    transition: color 0.15s;
+    color: var(--body-green);
+    font-weight: 500;
+  }
+  .desktop-nav a:first-child { font-weight: 600; color: var(--dark-green); }
+  .desktop-nav a:hover { color: var(--dark-green); }
+
+  .desktop-nav .try-btn {
+    margin-left: 8px;
+    background: var(--dark-green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .desktop-nav .try-btn:hover { background: var(--hover-green); }
+
+  /* Right nav actions */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--mid-green);
+  }
+  @media (min-width: 640px) { .nav-right { gap: 24px; } }
+
+  .nav-right a {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mid-green);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .nav-right a:hover { opacity: 0.75; }
+  @media (min-width: 640px) { .nav-right a { display: flex; } }
+
+  .nav-right svg { width: 16px; height: 16px; }
+
+  /* Hamburger */
+  .hamburger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.70);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.60);
+    color: var(--dark-green);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .hamburger:hover { background: rgba(255,255,255,0.90); }
+  @media (min-width: 1024px) { .hamburger { display: none; } }
+
+  .hamburger .icon-menu,
+  .hamburger .icon-x {
+    position: absolute;
+    width: 20px; height: 20px;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .hamburger .icon-menu { opacity: 1; transform: rotate(0deg) scale(1); }
+  .hamburger .icon-x    { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  .hamburger.open .icon-menu { opacity: 0; transform: rotate(90deg) scale(0.5); }
+  .hamburger.open .icon-x    { opacity: 1; transform: rotate(0deg) scale(1); }
+
+  /* ── MOBILE OVERLAY ── */
+  .mob-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(31,42,29,0.40);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  @media (max-width: 1023px) { .mob-backdrop { display: block; } }
+  .mob-backdrop.open { opacity: 1; pointer-events: all; }
+
+  .mob-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    z-index: 25;
+    width: 85%;
+    max-width: 360px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    padding: 96px 32px 32px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .mob-drawer.open { transform: translateX(0); }
+
+  .mob-drawer a {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark-green);
+    text-decoration: none;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(31,42,29,0.10);
+    transform: translateX(32px);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.5s;
+  }
+  .mob-drawer.open a { transform: translateX(0); opacity: 1; }
+  .mob-drawer.open a:nth-child(1) { transition-delay: 150ms; }
+  .mob-drawer.open a:nth-child(2) { transition-delay: 220ms; }
+  .mob-drawer.open a:nth-child(3) { transition-delay: 290ms; }
+
+  .mob-drawer .mob-ctas {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateX(32px);
+    opacity: 0;
+    transition: transform 0.5s 400ms, opacity 0.5s 400ms;
+  }
+  .mob-drawer.open .mob-ctas { transform: translateX(0); opacity: 1; }
+
+  .mob-drawer .mob-ctas a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mid-green);
+    padding: 0;
+    border: none;
+    transform: none;
+    opacity: 1;
+  }
+  .mob-drawer .mob-link-sm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mob-link-sm svg { width: 16px; height: 16px; }
+
+  .mob-try-btn {
+    margin-top: 8px;
+    background: var(--dark-green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-align: center;
+  }
+  .mob-try-btn:hover { background: var(--hover-green); }
+
+  /* ── HERO COPY ── */
+  .hero-copy {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 96px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  @media (min-width: 640px) { .hero-copy { padding-top: 112px; } }
+  @media (min-width: 768px) { .hero-copy { padding-top: 128px; } }
+
+  h1 {
+    font-family: 'Neue Haas Grotesk Display Pro 55 Roman', 'Neue Haas Grotesk Text Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--heading);
+    font-size: 2rem;
+    max-width: 900px;
+  }
+  @media (min-width: 640px)  { h1 { font-size: 2.25rem; } }
+  @media (min-width: 768px)  { h1 { font-size: 3rem; } }
+  @media (min-width: 1024px) { h1 { font-size: 4.75rem; } }
+  @media (min-width: 1280px) { h1 { font-size: 5.25rem; } }
+
+  h1 .accent { color: var(--heading-acc); }
+
+  .hero-sub {
+    margin-top: 24px;
+    color: var(--body-green);
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 420px;
+    padding: 0 8px;
+  }
+  @media (min-width: 640px) { .hero-sub { font-size: 16px; margin-top: 32px; } }
+  @media (min-width: 768px) { .hero-sub { font-size: 18px; } }
+
+  /* ── BOTTOM LEFT BLOCK ── */
+  .bl-block {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 24px;
+    z-index: 10;
+    max-width: 360px;
+  }
+  @media (min-width: 640px) {
+    .bl-block { left: 24px; right: auto; bottom: 32px; }
+  }
+  @media (min-width: 768px) {
+    .bl-block { left: 40px; bottom: 40px; }
+  }
+
+  .bl-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--bl-text);
+  }
+  @media (min-width: 640px) { .bl-badge { color: rgba(255,255,255,0.95); } }
+  .bl-badge svg { width: 16px; height: 16px; }
+  .bl-badge span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @media (min-width: 640px) { .bl-badge span { font-weight: 500; } }
+  .bl-badge sup { font-size: 10px; }
+
+  .bl-text {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 280px;
+    font-weight: 500;
+    color: rgba(61,86,56,0.90);
+  }
+  @media (min-width: 640px) {
+    .bl-text { color: rgba(255,255,255,0.85); font-weight: 400; }
+  }
+
+  .bl-btns {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .bl-primary {
+    background: var(--bl-btn);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  @media (min-width: 640px) {
+    .bl-primary {
+      background: #fff;
+      color: var(--dark-green);
+      padding: 12px 24px;
+    }
+    .bl-primary:hover { background: rgba(255,255,255,0.90); }
+  }
+  .bl-primary:hover { background: var(--bl-btn-hover); }
+
+  .bl-secondary {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bl-text);
+    cursor: pointer;
+    transition: opacity 0.15s;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .bl-secondary { color: #fff; font-weight: 500; }
+  }
+  .bl-secondary:hover { opacity: 0.75; }
+
+  /* ── BOTTOM RIGHT VIDEO LINK ── */
+  .br-block {
+    display: none;
+    position: absolute;
+    right: 24px;
+    bottom: 32px;
+    z-index: 10;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.90);
+    font-size: 14px;
+  }
+  @media (min-width: 640px) { .br-block { display: flex; } }
+  @media (min-width: 768px) { .br-block { right: 40px; bottom: 40px; } }
+
+  .play-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.20);
+    backdrop-filter: blur(4px);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .play-btn:hover { background: rgba(255,255,255,0.30); }
+  .play-btn svg { width: 10px; height: 10px; margin-left: 1px; }
+
+  .br-muted { color: rgba(255,255,255,0.55); }
+  .br-label { font-weight: 500; }
+
+  /* ── LOADING STATE ── */
+  .loading-msg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--body-green);
+    font-size: 13px;
+    z-index: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+  <!-- BG video -->
+  <div class="bg-wrap" id="bg-wrap">
+    <video id="bg-video" muted playsinline preload="auto" autoplay loop
+      src="./hero6.mp4">
+    </video>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d3a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="logo-text">Roofix<sup>TM</sup></span>
+    </a>
+
+    <div class="desktop-nav">
+      <a href="#carriers">Carriers</a>
+      <a href="#institutional">Institutional</a>
+      <a href="#solar">Solar EPCs</a>
+      <button class="try-btn">Request a Demo</button>
+    </div>
+
+    <div class="nav-right">
+      <a href="#signup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Get Access
+      </a>
+      <a href="#login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Enter
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <!-- Menu icon -->
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <!-- X icon -->
+        <svg class="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile backdrop -->
+  <div class="mob-backdrop" id="mob-backdrop"></div>
+
+  <!-- Mobile drawer -->
+  <div class="mob-drawer" id="mob-drawer">
+    <a href="#carriers"      onclick="closeMenu()">Carriers</a>
+    <a href="#institutional" onclick="closeMenu()">Institutional</a>
+    <a href="#solar"         onclick="closeMenu()">Solar EPCs</a>
+    <div class="mob-ctas">
+      <a href="#signup" class="mob-link-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Get Access
+      </a>
+      <a href="#login" class="mob-link-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Enter
+      </a>
+      <button class="mob-try-btn" onclick="closeMenu()">Request a Demo</button>
+    </div>
+  </div>
+
+  <!-- Hero copy -->
+  <div class="hero-copy">
+    <h1>
+      One contractor.
+      <span class="accent"><br class="hidden-sm"/>Every market,<br/>every roof.</span>
+    </h1>
+    <p class="hero-sub">
+      1,100+ vetted crews across 48 states. One MSA. Capacity allocated per market.
+    </p>
+  </div>
+
+  <!-- Bottom-left CTA block -->
+  <div class="bl-block">
+    <div class="bl-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>CloseoutIQ<sup>TM</sup></span>
+    </div>
+    <p class="bl-text">
+      P&amp;C carriers, federal &amp; state agencies, school districts, REITs, and residential &amp; commercial solar EPCs don't run roofs through a vendor list anymore. They run them through Roofix.
+    </p>
+    <div class="bl-btns">
+      <button class="bl-primary">Request a Demo</button>
+      <button class="bl-secondary">See What We Built.</button>
+    </div>
+  </div>
+
+  <!-- Bottom-right video link -->
+  <div class="br-block">
+    <button class="play-btn" aria-label="Watch how we build">
+      <svg viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </button>
+    <span class="br-label">How we build?</span>
+    <span class="br-muted">1:35</span>
+  </div>
+
+</section>
+
+<script>
+// ── Mobile menu only ──
+const hamburger   = document.getElementById('hamburger');
+const mobBackdrop = document.getElementById('mob-backdrop');
+const mobDrawer   = document.getElementById('mob-drawer');
+
+function openMenu() {
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  mobBackdrop.classList.add('open');
+  mobDrawer.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobBackdrop.classList.remove('open');
+  mobDrawer.classList.remove('open');
+  document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () =>
+  mobDrawer.classList.contains('open') ? closeMenu() : openMenu()
+);
+mobBackdrop.addEventListener('click', closeMenu);
+</script>
+
+</body>
+</html>
